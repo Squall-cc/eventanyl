@@ -1,0 +1,54 @@
+plugins {
+    id 'java-library'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation libs.junit
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25) // keep the number yours had
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8  // so people on older Java can use it
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+    coordinates('io.github.YOURNAME', 'squall-event-bus', '0.1.0')
+
+    pom {
+        name = 'eventanyl'
+        description = 'A small Java event bus'
+        url = 'https://github.com/squall-cc/squall-event-bus'
+        licenses {
+            license {
+                name = 'MIT License'
+                url = 'https://opensource.org/license/mit'
+            }
+        }
+        developers {
+            developer {
+                id = 'sunsuke'
+                name = 'sunsuke'
+            }
+        }
+        scm {
+            url = 'https://github.com/YOURNAME/squall-event-bus'
+            connection = 'scm:git:https://github.com/YOURNAME/squall-event-bus.git'
+        }
+    }
+}
+
+signing {
+    useGpgCmd()
+}
